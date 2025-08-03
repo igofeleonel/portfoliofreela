@@ -24,9 +24,32 @@ const navigationItems = [
 
 const Header = () => {
   const [isOpen, setIsOpen] = React.useState(false);
+  const [hideHeader, setHideHeader] = React.useState(false);
+  const lastScrollY = React.useRef(0);
+
+  React.useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
+        setHideHeader(true); // Rolando para baixo
+      } else {
+        setHideHeader(false); // Rolando para cima
+      }
+
+      lastScrollY.current = currentScrollY;
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
+    <header
+      className={`bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full backdrop-blur transition-transform duration-300 ${
+        hideHeader ? "-translate-y-full" : "translate-y-0"
+      }`}
+    >
       <div className="container mx-auto flex h-16 items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-2 py-1">
@@ -43,10 +66,10 @@ const Header = () => {
             <Link
               key={item.name}
               href={item.href}
-              className="hover:text-primary group relative text-sm font-medium transition-colors"
+              className="group relative text-sm font-medium transition-colors hover:text-white"
             >
               {item.name}
-              <span className="bg-primary absolute -bottom-1 left-0 h-0.5 w-0 transition-all group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </nav>

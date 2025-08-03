@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@import "tailwindcss";
 
 :root {
-  --background: hsl(0, 0%, 100%);
+  --background: #0f0f0f;
   --foreground: hsl(222, 84%, 5%);
 
   --card: hsl(0, 0%, 100%);
@@ -33,9 +32,8 @@
   --radius: 0.5rem;
 }
 
-/* Variáveis para dark mode */
 .dark {
-  --background: hsl(0, 0%, 7.5%); /* equivalente ao #131313 */
+  --background: #0f0f0f;
   --foreground: hsl(210, 40%, 98%);
 
   --card: hsl(0, 0%, 7.5%);
@@ -66,7 +64,6 @@
   --radius: 0.5rem;
 }
 
-/* Aplicando fundo e texto para toda a página */
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -85,13 +82,11 @@ body {
     "Segoe UI Emoji";
 }
 
-/* Bordas e outline padrão */
 * {
   border-color: var(--border);
   outline-color: var(--ring);
 }
 
-/* Animações (pulse e blob) opcionais, conforme seu código */
 @keyframes pulse {
   0%,
   100% {
@@ -104,6 +99,7 @@ body {
 .animate-pulse {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
 @keyframes blob {
   0% {
     transform: translate(0, 0) scale(1);
@@ -121,6 +117,7 @@ body {
 .animate-blob {
   animation: blob 7s infinite cubic-bezier(0.6, 0.01, 0.3, 0.9);
 }
+
 .animation-delay-2000 {
   animation-delay: 2s;
 }
