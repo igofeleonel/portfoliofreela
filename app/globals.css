@@ -30,6 +30,9 @@
   --ring: hsl(222, 84%, 5%);
 
   --radius: 0.5rem;
+
+  /* COR VERDE PERSONALIZADA */
+  --green-border: #00a03c;
 }
 
 .dark {
@@ -62,6 +65,9 @@
   --ring: hsl(213, 27%, 84%);
 
   --radius: 0.5rem;
+
+  /* COR VERDE PERSONALIZADA */
+  --green-border: #00a03c;
 }
 
 body {

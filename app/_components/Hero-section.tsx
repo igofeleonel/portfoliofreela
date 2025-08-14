@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import Image from "next/image";
 
 export default function HeroSection() {
   const phrases = [
@@ -100,11 +102,9 @@ export default function HeroSection() {
               </p>
 
               <h1 className="text-3xl leading-tight font-extrabold text-white sm:text-4xl md:text-5xl lg:text-6xl">
-                Crio sites profissionais
-                <br />
-                que destacam
-                <br />
-                seu negócio online.
+                Crio sites profissionais <br />
+                que destacam seu <br />
+                negócio online.
               </h1>
 
               <motion.p
@@ -126,7 +126,77 @@ export default function HeroSection() {
                 do seu negócio.
               </p>
 
-              <div className="flex flex-col justify-center gap-4 pt-4 sm:flex-row md:justify-start"></div>
+              <div className="flex w-full max-w-md flex-col gap-4 pt-4 sm:flex-row sm:items-center sm:justify-start">
+                <a
+                  href="https://wa.me/5511912345678?text=Olá%2C%20gostaria%20de%20um%20orçamento%20personalizado."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="relative flex flex-1 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-r from-[#008436] to-[#00A03C] px-4 py-2 text-sm font-medium text-white"
+                >
+                  <span className="relative z-10">Solicitar orçamento</span>
+                  <span className="animate-shimmer absolute inset-0 z-0 opacity-20" />
+                </a>
+
+                {/* Borda verde forçada via estilo inline */}
+                <a
+                  href="https://wa.me/5511912345678?text=Olá%2C%20gostaria%20de%20um%20orçamento%20personalizado."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    border: "2px solid #ddebe2",
+                    display: "flex",
+                    flex: 1,
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "0.5rem",
+                    borderRadius: "0.5rem",
+                    backgroundColor: "transparent",
+                    padding: "0.5rem 1rem",
+                    fontSize: "0.875rem",
+                    fontWeight: 500,
+                    color: "inherit",
+                    textDecoration: "none",
+                  }}
+                >
+                  <FaWhatsapp />
+                  <span>Whatsapp</span>
+                </a>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="before:bg-primary relative hidden w-[350px] before:absolute before:-top-10 before:-left-10 before:h-[300px] before:w-[300px] before:rounded-full before:opacity-10 before:blur-2xl before:content-[''] md:block"
+              initial={{ opacity: 0, x: 100 }}
+              whileInView={{
+                opacity: 1,
+                x: 0,
+                transition: {
+                  duration: 1,
+                },
+              }}
+              exit={{ opacity: 0, x: 100 }}
+              transition={{ duration: 0.7, delay: 1 }}
+            >
+              <motion.div
+                initial={{ y: 0 }}
+                whileInView={{
+                  y: ["-10px", "10px", "-10px"],
+                }}
+                transition={{
+                  duration: 5,
+                  repeat: Infinity,
+                  repeatType: "loop",
+                }}
+              >
+                <Image
+                  priority
+                  src="/phone_image.png"
+                  alt="banner"
+                  width={500}
+                  height={700}
+                  className="w-full object-cover"
+                />
+              </motion.div>
             </motion.div>
           </motion.div>
         )}

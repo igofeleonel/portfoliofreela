@@ -14,7 +14,7 @@ import Link from "next/link";
 import React from "react";
 
 const navigationItems = [
-  { name: "Início", href: "/home" },
+  { name: "Início", href: "/logo" },
   { name: "Sobre mim", href: "/sobre" },
   { name: "Serviços", href: "/servicos" },
   { name: "Portfólio", href: "/portfolio" },
@@ -32,9 +32,9 @@ const Header = () => {
       const currentScrollY = window.scrollY;
 
       if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
-        setHideHeader(true); // Rolando para baixo
+        setHideHeader(true);
       } else {
-        setHideHeader(false); // Rolando para cima
+        setHideHeader(false);
       }
 
       lastScrollY.current = currentScrollY;
@@ -53,9 +53,9 @@ const Header = () => {
       <div className="container mx-auto flex h-16 items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-2 py-1">
-          <Link href="/" className="flex items-center space-x-2">
+          <Link href="/logo" className="flex items-center space-x-2">
             <span className="from-primary to-primary/70 bg-gradient-to-r bg-clip-text text-xl font-bold text-transparent">
-              <img src="/logo.svg" alt="Minha logo" className="h-auto w-12" />
+              <img src="/logo.svg" alt="logo" className="h-auto w-12" />
             </span>
           </Link>
         </div>
