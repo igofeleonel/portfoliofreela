@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Loader } from "lucide-react";
+import { Loader, LoaderCircle } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
 
@@ -78,7 +78,7 @@ export default function HeroSection() {
             transition={{ duration: 0.5 }}
             className="relative z-20 flex flex-col items-center justify-center text-white"
           >
-            <Loader className="h-16 w-16 animate-spin text-blue-600" />
+            <LoaderCircle className="h-16 w-16 animate-spin text-blue-600" />
             <p className="mt-4 text-lg">
               Preparando sua experiência digital...
             </p>
