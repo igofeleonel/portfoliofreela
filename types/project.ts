@@ -12,6 +12,7 @@ export interface Project {
 }
 
 export interface ProjectFormData {
+  email: string;
   title: string;
   category: string;
   description: string;

@@ -31,7 +31,7 @@ export const INITIAL_PROJECTS: Project[] = [
     category: "Landing Page / Restaurante",
     description:
       "O cliente faz pedidos online com integração ao WhatsApp, horário de funcionamento exibido em tempo real e notificações de fechamento.",
-    image: "/Mockup Hamburgueria.svg?height=200&width=350",
+    image: "/Mockup Dev Burguer.svg?height=200&width=350",
     createdByUser: true,
     adminRating: 4,
     siteUrl: "https://hamburgueria-do-igorfelipe.vercel.app/",

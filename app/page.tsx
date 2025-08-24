@@ -1,13 +1,20 @@
+"use client";
+
+import type { Project } from "@/types/project";
+
+// Components
 import Header from "./_components/Header";
 import HeroSection from "./_components/Hero-section";
 import ServiceCardsCustom from "./_components/Service-cards-custom";
+import { ProjectsServices } from "./_components/ProjectsServices";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#0F0F0F]">
+    <div className="min-h-screen bg-[#0F0F0F] p-8">
       <Header />
       <HeroSection />
       <ServiceCardsCustom />
+      <ProjectsServices />
     </div>
   );
 }
