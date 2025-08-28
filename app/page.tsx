@@ -7,6 +7,8 @@ import Header from "./_components/Header";
 import HeroSection from "./_components/Hero-section";
 import ServiceCardsCustom from "./_components/Service-cards-custom";
 import { ProjectsServices } from "./_components/ProjectsServices";
+import { Container } from "./_components/Container";
+import { Aboutme } from "./_components/About-me";
 
 export default function Home() {
   return (
@@ -15,6 +17,8 @@ export default function Home() {
       <HeroSection />
       <ServiceCardsCustom />
       <ProjectsServices />
+      <Container children={undefined} />
+      <Aboutme />
     </div>
   );
 }

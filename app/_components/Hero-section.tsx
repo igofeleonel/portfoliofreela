@@ -190,7 +190,7 @@ export default function HeroSection() {
               >
                 <Image
                   priority
-                  src="/phone_image.png"
+                  src="/phone_image.svg"
                   alt="banner"
                   width={500}
                   height={700}

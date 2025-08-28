@@ -132,7 +132,7 @@ const Header = () => {
                       onClick={() => setIsOpen(false)}
                     >
                       <MessageCircle className="h-4 w-4" />
-                      <span>Nosso WhatsApp</span>
+                      <span>Meu WhatsApp</span>
                     </Link>
                   </Button>
                 </div>
