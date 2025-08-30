@@ -1,14 +1,12 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
 import { INITIAL_PROJECTS } from "@/data/projects";
 import { useProjectForm } from "@/hooks/use-project-form";
 import { ProjectCard } from "./ProjectCard";
 import { Project } from "@/types/project";
 import { handleProjectOperations } from "@/utils/projects";
-import { Loader2, Plus, X } from "lucide-react";
+import { Loader2, X } from "lucide-react";
 import { useState } from "react";
-import { EmailServiceComponent } from "./Email-service-component";
 import {
   Dialog,
   DialogContent,
@@ -21,6 +19,7 @@ import { ProjectForm } from "@/components/ui/project-form";
 //THEME_COLORS atualizado
 const THEME_COLORS: Record<string, string> = {
   primary: "#06C569",
+  background: "#0F0F0F",
 };
 
 // Categorias pré-definadas
@@ -34,7 +33,6 @@ const PREDEFINED_CATEGORIES: string[] = [
 
 export function ProjectsServices() {
   const [projects, setProjects] = useState<Project[]>(INITIAL_PROJECTS);
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [editingProject, setEditingProject] = useState<Project | null>(null);
   const [showSuccess, setShowSuccess] = useState(false);
@@ -88,34 +86,14 @@ export function ProjectsServices() {
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className="mb-16 text-center">
-          <div className="mb-6 flex items-center justify-center gap-4">
-            <h2 className="text-4xl font-bold text-white md:text-5xl">
-              Meus Projetos
-            </h2>
-            <Button
-              size="sm"
-              className="font-medium text-white"
-              style={{ backgroundColor: THEME_COLORS.primary }}
-              onClick={() => setIsAddDialogOpen(true)}
-            >
-              <Plus className="mr-2 h-4 w-4" />
-              Adicionar
-            </Button>
-          </div>
-          <p className="mx-auto max-w-2xl text-xl text-gray-400">
+          <h2 className="text-4xl font-bold text-white md:text-5xl">
+            Meus Projetos
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-xl text-gray-400">
             Conheça alguns dos projetos que desenvolvi, cada um com sua própria
             identidade e propósito único.
           </p>
         </div>
-
-        {/* EmailJs Component */}
-        <EmailServiceComponent
-          isOpen={isAddDialogOpen}
-          onClose={() => setIsAddDialogOpen(false)}
-          onProjectAdded={operations.handleProjectAdded}
-          projectsLength={projects.length}
-          predefinedCategories={PREDEFINED_CATEGORIES}
-        />
 
         {/* Editing Dialog */}
         <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
@@ -137,11 +115,10 @@ export function ProjectsServices() {
                   predefinedCategories={PREDEFINED_CATEGORIES}
                 />
                 <div className="flex gap-2">
-                  <Button
+                  <button
                     onClick={operations.handleSaveEdit}
                     disabled={isLoading}
-                    className="flex-1 text-white"
-                    style={{ backgroundColor: THEME_COLORS.primary }}
+                    className="flex-1 rounded bg-green-600 px-4 py-2 text-white"
                   >
                     {isLoading ? (
                       <>
@@ -151,15 +128,14 @@ export function ProjectsServices() {
                     ) : (
                       "Salvar Alterações"
                     )}
-                  </Button>
-                  <Button
-                    variant="outline"
+                  </button>
+                  <button
                     onClick={() => setIsEditDialogOpen(false)}
                     disabled={isLoading}
-                    className="border-gray-700 text-gray-400 hover:bg-gray-800"
+                    className="flex items-center justify-center rounded border border-gray-700 px-4 py-2 text-gray-400 hover:bg-gray-800"
                   >
                     <X className="h-4 w-4" />
-                  </Button>
+                  </button>
                 </div>
               </div>
             )}
@@ -194,19 +170,18 @@ export function ProjectsServices() {
                 </div>
 
                 <div className="flex gap-3">
-                  <Button
+                  <button
                     onClick={operations.confirmDeleteProject}
-                    className="flex-1 bg-red-600 text-white hover:bg-red-700"
+                    className="flex-1 rounded bg-red-600 px-4 py-2 text-white hover:bg-red-700"
                   >
                     Sim, Excluir
-                  </Button>
-                  <Button
-                    variant="outline"
+                  </button>
+                  <button
                     onClick={operations.cancelDeleteProject}
-                    className="flex-1 border-gray-700 bg-transparent text-gray-400 hover:bg-gray-800"
+                    className="flex-1 rounded border border-gray-700 bg-transparent px-4 py-2 text-gray-400 hover:bg-gray-800"
                   >
                     Não, Cancelar
-                  </Button>
+                  </button>
                 </div>
               </div>
             )}
@@ -242,25 +217,23 @@ export function ProjectsServices() {
                   className="w-full rounded-md border border-gray-700 bg-gray-800 px-3 py-2 text-white"
                 />
                 <div className="flex gap-2">
-                  <Button
+                  <button
                     onClick={operations.handleFinalizeProject}
                     disabled={isLoading || !completionUrl.trim()}
-                    className="flex-1 text-white"
-                    style={{ backgroundColor: THEME_COLORS.primary }}
+                    className="flex-1 rounded bg-green-600 px-4 py-2 text-white"
                   >
                     {isLoading ? (
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                     ) : (
                       "Finalizar Projeto"
                     )}
-                  </Button>
-                  <Button
-                    variant="outline"
+                  </button>
+                  <button
                     onClick={() => setIsCompleteDialogOpen(false)}
-                    className="border-gray-700 text-gray-400 hover:bg-gray-800"
+                    className="rounded border border-gray-700 px-4 py-2 text-gray-400 hover:bg-gray-800"
                   >
                     <X className="h-4 w-4" />
-                  </Button>
+                  </button>
                 </div>
               </div>
             )}
