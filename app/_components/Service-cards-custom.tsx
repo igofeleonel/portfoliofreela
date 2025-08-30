@@ -144,66 +144,7 @@ export default function ServiceCardsCustom() {
       <section className="bg-[#0F0F0F] py-16">
         <div className="container mx-auto px-4">
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <h2 className="mb-6 font-sans text-3xl leading-tight font-bold md:text-4xl">
-                Desenvolvedor especializado em sites que realmente{" "}
-                <span className="text-blue-600">vendem</span>
-              </h2>
-
-              <p className="mb-8 font-sans text-lg leading-tight text-gray-400">
-                Não crio apenas sites bonitos - desenvolvo soluções web
-                completas que geram resultados reais. Cada projeto é
-                desenvolvido com tecnologias modernas, focado em performance e
-                conversão.
-              </p>
-
-              <div className="mb-8 flex flex-col gap-4 sm:flex-row">
-                <Button
-                  asChild
-                  className="bg-green-500 text-white shadow-lg transition-all duration-300 hover:bg-green-600 hover:shadow-xl"
-                >
-                  <a
-                    href="https://wa.me/5545999214989?text=Ol%C3%A1%2C%20quero%20um%20site%20profissional."
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Code className="mr-2 h-5 w-5" />
-                    QUERO MEU SITE PROFISSIONAL
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </a>
-                </Button>
-
-                <Button
-                  variant="outline"
-                  className="border-blue-500 bg-transparent text-blue-600 transition-all duration-300 hover:bg-blue-50"
-                  size="lg"
-                >
-                  Ver Portfólio
-                </Button>
-              </div>
-            </div>
-
             {/* Right Content - Benefits */}
-            <div className="space-y-6">
-              {benefits.map((benefits, index) => (
-                <div
-                  key={index}
-                  className="mt-4 flex items-start gap-4 rounded-lg border border-gray-200 bg-gray-50 p-6 shadow-lg"
-                >
-                  <div className="flex-shrink-0">
-                    <CheckCircle className="h-6 w-6 text-green-500" />
-                  </div>
-                  <div>
-                    <h3 className="mb-2 font-semibold text-gray-800">
-                      {benefits.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-gray-600">
-                      {benefits.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

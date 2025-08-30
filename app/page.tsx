@@ -9,7 +9,7 @@ import ServiceCardsCustom from "./_components/Service-cards-custom";
 import { ProjectsServices } from "./_components/ProjectsServices";
 import { Container } from "./_components/Container";
 import FaqSection from "./_components/Faq-section";
-import Howwework from "./_components/How-we-work"; // ✅ corrigido para default import
+import Howwework from "./_components/How-we-work";
 
 export default function Home() {
   return (
