@@ -10,6 +10,7 @@ import { ProjectsServices } from "./_components/ProjectsServices";
 import { Container } from "./_components/Container";
 import FaqSection from "./_components/Faq-section";
 import Howwework from "./_components/How-we-work";
+import AboutUs from "./_components/About-us";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       <ServiceCardsCustom />
       <ProjectsServices />
       <Container children={undefined} />
+      <AboutUs />
       <Howwework />
       <FaqSection />
     </div>

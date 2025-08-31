@@ -4,7 +4,6 @@ import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -14,12 +13,12 @@ import Link from "next/link";
 import React from "react";
 
 const navigationItems = [
-  { name: "Início", href: "/logo" },
-  { name: "Sobre mim", href: "/sobre" },
-  { name: "Serviços", href: "/servicos" },
-  { name: "Portfólio", href: "/portfolio" },
-  { name: "Contato", href: "/contato" },
-  { name: "FAQ", href: "/faq" },
+  { name: "Início", href: "#top" },
+  { name: "Sobre mim", href: "#sobre" },
+  { name: "Serviços", href: "#servicos" },
+  { name: "Portfólio", href: "#portfolio" },
+  { name: "Contato", href: "#contato" },
+  { name: "FAQ", href: "#faq" },
 ];
 
 const Header = () => {
@@ -30,32 +29,31 @@ const Header = () => {
   React.useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-
       if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
         setHideHeader(true);
       } else {
         setHideHeader(false);
       }
-
       lastScrollY.current = currentScrollY;
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <header
-      className={`bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full backdrop-blur transition-transform duration-300 ${
+      className={`bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b border-gray-600 backdrop-blur transition-transform duration-300 ${
         hideHeader ? "-translate-y-full" : "translate-y-0"
       }`}
+      id="top"
     >
       <div className="container mx-auto flex h-16 items-center justify-between">
         {/* Logo */}
         <div className="flex items-center space-x-2 py-1">
-          <Link href="/logo" className="flex items-center space-x-2">
-            <span className="from-primary to-primary/70 bg-gradient-to-r bg-clip-text text-xl font-bold text-transparent">
-              <img src="/logo.svg" alt="logo" className="h-auto w-12" />
+          <Link href="#top" className="flex items-center space-x-2">
+            <img src="/tl.svg" alt="logo" className="h-auto w-12" />
+            <span className="text-xl font-bold text-white">
+              Tech Leonel Technology
             </span>
           </Link>
         </div>
@@ -66,7 +64,7 @@ const Header = () => {
             <Link
               key={item.name}
               href={item.href}
-              className="group relative text-sm font-medium transition-colors hover:text-white"
+              className="group relative text-sm font-medium text-white transition-colors hover:text-gray-300"
             >
               {item.name}
               <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full" />
@@ -95,18 +93,18 @@ const Header = () => {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
-                <Menu className="h-5 w-5" />
+                <Menu className="h-5 w-5 text-white" />
                 <span className="sr-only">Toggle menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
+            <SheetContent
+              side="right"
+              className="w-[300px] bg-black text-white sm:w-[400px]"
+            >
               <SheetHeader>
-                <SheetTitle className="text-left">
+                <SheetTitle className="text-left text-white">
                   Tech Leonel Technology
                 </SheetTitle>
-                <SheetDescription className="text-left">
-                  Navegue pelo nosso site
-                </SheetDescription>
               </SheetHeader>
               <div className="mt-6 flex flex-col space-y-4">
                 {navigationItems.map((item) => (
@@ -114,12 +112,12 @@ const Header = () => {
                     key={item.name}
                     href={item.href}
                     onClick={() => setIsOpen(false)}
-                    className="hover:bg-accent hover:text-accent-foreground rounded-md px-3 py-2 text-sm font-medium transition-colors"
+                    className="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-gray-800"
                   >
                     {item.name}
                   </Link>
                 ))}
-                <div className="border-t px-4 pt-4">
+                <div className="border-t border-gray-600 px-4 pt-4">
                   <Button
                     asChild
                     className="w-full border-0 bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg transition-all duration-200 hover:from-green-600 hover:to-green-700 hover:shadow-xl"
