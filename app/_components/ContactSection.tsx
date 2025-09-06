@@ -122,9 +122,9 @@ export const ContactSection = () => {
       </h1>
 
       <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
-        {/* Coluna da esquerda - mt-40 para descer */}
+        {/* Coluna da esquerda */}
         <motion.div
-          className="mt-40 flex flex-col gap-4 md:col-span-1"
+          className="mt-10 flex flex-col gap-4 md:col-span-1" // margem reduzida
           initial={{ opacity: 0, x: -100 }}
           whileInView={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -100 }}
@@ -172,9 +172,9 @@ export const ContactSection = () => {
           </div>
         </motion.div>
 
-        {/* Formulário - mt-40 para descer */}
+        {/* Formulário */}
         <motion.div
-          className="mt-40 md:col-span-2"
+          className="mt-10 md:col-span-2" // margem reduzida
           initial={{ opacity: 0, x: 100 }}
           whileInView={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: 100 }}
