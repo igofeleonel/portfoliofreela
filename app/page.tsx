@@ -2,7 +2,6 @@
 
 import type { Project } from "@/types/project";
 
-// Components
 import Header from "./_components/Header";
 import HeroSection from "./_components/Hero-section";
 import ServiceCardsCustom from "./_components/Service-cards-custom";
@@ -10,6 +9,7 @@ import { ProjectsServices } from "./_components/ProjectsServices";
 import { Container } from "./_components/Container";
 import FaqSection from "./_components/Faq-section";
 import Howwework from "./_components/How-we-work";
+import { ContactSection } from "./_components/ContactSection";
 import AboutUs from "./_components/About-us";
 
 export default function Home() {
@@ -23,6 +23,7 @@ export default function Home() {
       <AboutUs />
       <Howwework />
       <FaqSection />
+      <ContactSection />
     </div>
   );
 }
