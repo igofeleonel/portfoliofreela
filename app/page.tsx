@@ -11,6 +11,8 @@ import FaqSection from "./_components/Faq-section";
 import Howwework from "./_components/How-we-work";
 import { ContactSection } from "./_components/ContactSection";
 import AboutUs from "./_components/About-us";
+import { ButtonTop } from "./_components/Button-fixed-for-top";
+import WhatsAppButton from "./_components/WhatsAppButton";
 
 export default function Home() {
   return (
@@ -24,6 +26,8 @@ export default function Home() {
       <Howwework />
       <FaqSection />
       <ContactSection />
+      <ButtonTop />
+      <WhatsAppButton />
     </div>
   );
 }
