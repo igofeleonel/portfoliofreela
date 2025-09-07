@@ -25,6 +25,7 @@ import {
 import { useToast } from "../_hooks/use-toast";
 import { CircleCheck, CircleXIcon, Loader2Icon } from "lucide-react";
 import PhoneInput from "./PhoneInput";
+import emailjs from "@emailjs/browser";
 
 const SERVICE_DATA = [
   { id: 1, title: "Landing Page" },
@@ -78,6 +79,19 @@ export const ContactSection = () => {
 
   const onSubmit = async (data: FormSchema) => {
     try {
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!,
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!,
+        {
+          from_name: data.username,
+          email: data.email,
+          telephone: data.telephone,
+          service: data.service,
+          message: data.message,
+        },
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!,
+      );
+
       toast({
         description: (
           <div className="flex items-center gap-2">
@@ -89,10 +103,10 @@ export const ContactSection = () => {
           </div>
         ),
       });
-      console.log(data);
+
       form.reset();
     } catch (error) {
-      console.log(error);
+      console.error(error);
       toast({
         description: (
           <div className="flex items-center gap-2">
