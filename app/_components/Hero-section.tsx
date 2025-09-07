@@ -10,6 +10,7 @@ import Image from "next/image";
 export default function HeroSection() {
   const whatsappUrl =
     "https://wa.me/5511999999999?text=Olá! Gostaria de solicitar um orçamento para criação de site.";
+
   const phrases = [
     "Aumente Suas Vendas Online",
     "Conquiste Novos Clientes",
@@ -21,10 +22,10 @@ export default function HeroSection() {
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Typewriter Effect
+  // efeito typewriter
   useEffect(() => {
     const currentPhrase = phrases[currentPhraseIndex];
-    let typingSpeed = isDeleting ? 50 : 100;
+    const typingSpeed = isDeleting ? 50 : 100;
 
     const timeout = setTimeout(() => {
       if (!isDeleting && displayedText.length < currentPhrase.length) {
@@ -40,26 +41,27 @@ export default function HeroSection() {
     }, typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, currentPhraseIndex, phrases]);
+  }, [displayedText, isDeleting, currentPhraseIndex]);
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#0F0F0F" }}>
+    <div
+      className="min-h-screen w-full overflow-x-hidden"
+      style={{ backgroundColor: "#0F0F0F" }}
+    >
       <div className="container mx-auto px-4 py-12">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          {/* Left Content */}
-          <div className="space-y-8">
-            {/* Badge */}
+          {/* Conteúdo Esquerdo */}
+          <div className="space-y-8 text-center lg:text-left">
             <Badge
               variant="secondary"
-              className="flex items-center gap-2 border-blue-600/30 bg-blue-600/20 px-4 py-2 text-sm font-medium text-blue-400"
+              className="mx-auto flex items-center gap-2 border-blue-600/30 bg-blue-600/20 px-4 py-2 text-sm font-medium text-blue-400 lg:mx-0"
             >
               <Sparkles className="h-5 w-5" />
               Desenvolvimento de sites
             </Badge>
 
-            {/* Main Heading */}
             <div className="space-y-4">
-              <h1 className="text-4xl leading-tight font-bold text-white lg:text-5xl xl:text-6xl">
+              <h1 className="text-3xl leading-tight font-bold text-white sm:text-4xl md:text-5xl xl:text-6xl">
                 Crio sites profissionais <br />
                 que destacam seu <br />
                 negócio online.
@@ -69,25 +71,24 @@ export default function HeroSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="mx-auto bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-xl font-semibold text-transparent sm:text-2xl md:mx-0 md:text-3xl"
+                className="mx-auto bg-gradient-to-r from-blue-400 to-blue-500 bg-clip-text text-lg font-semibold text-transparent sm:text-xl md:text-2xl lg:mx-0"
               >
                 {displayedText}
                 <span className="animate-pulse">|</span>
               </motion.p>
             </div>
 
-            {/* Description */}
-            <p className="max-w-lg text-lg leading-relaxed text-gray-300">
+            <p className="mx-auto max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg lg:mx-0">
               Dê vida à sua visão com nossos serviços de desenvolvimento!
               Oferecemos soluções personalizadas em site, e-commerce e software,
               tudo com design exclusivo e entrega pontual.
             </p>
 
-            {/* Buttons */}
-            <div className="flex flex-col gap-4 sm:flex-row">
+            {/* Botões */}
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-center lg:justify-start">
               <Button
                 size="lg"
-                className="group relative overflow-hidden border border-emerald-400/20 px-8 py-4 text-lg font-semibold text-white shadow-lg transition-all duration-300"
+                className="group relative overflow-hidden border border-emerald-400/20 px-6 py-3 text-lg font-semibold text-white shadow-lg transition-all duration-300"
                 style={{
                   background: `linear-gradient(135deg, #008436, #00A53E)`,
                   boxShadow:
@@ -100,7 +101,7 @@ export default function HeroSection() {
                   <div
                     className="absolute inset-0 -translate-x-full skew-x-12"
                     style={{
-                      background: `linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08), transparent)`,
+                      background: `linear-gradient(90deg, transparent, rgba(255,255,255,0.08), rgba(255,255,255,0.15), rgba(255,255,255,0.08), transparent)`,
                       animation: "shimmer 2s infinite linear",
                     }}
                   ></div>
@@ -117,11 +118,10 @@ export default function HeroSection() {
                 </a>
               </Button>
 
-              {/* Botão WhatsApp */}
               <Button
                 size="lg"
                 variant="outline"
-                className="flex items-center justify-center gap-2 border-gray-600 bg-transparent px-8 py-4 text-lg font-semibold text-gray-300 hover:border-gray-600 hover:bg-transparent hover:text-gray-300"
+                className="flex items-center justify-center gap-2 border-gray-600 bg-transparent px-6 py-3 text-lg font-semibold text-gray-300 hover:border-gray-600 hover:bg-transparent hover:text-gray-300"
                 asChild
               >
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
@@ -137,59 +137,52 @@ export default function HeroSection() {
               </Button>
             </div>
 
-            {/* Stats Badges */}
-            <div className="flex flex-wrap gap-4 pt-4">
+            {/* Badges */}
+            <div className="flex flex-wrap justify-center gap-4 pt-4 lg:justify-start">
               <Badge
                 variant="outline"
                 className="border-gray-600 px-4 py-2 text-gray-300"
               >
-                <span className="mr-1 text-emerald-400">●</span>
-                5+ Projetos entregues
+                <span className="mr-1 text-emerald-400">●</span> 5+ Projetos
+                entregues
               </Badge>
               <Badge
                 variant="outline"
                 className="border-gray-600 px-4 py-2 text-gray-300"
               >
-                <span className="mr-1 text-emerald-400">●</span>
-                Entrega Garantida
+                <span className="mr-1 text-emerald-400">●</span> Entrega
+                Garantida
               </Badge>
               <Badge
                 variant="outline"
                 className="border-gray-600 px-4 py-2 text-gray-300"
               >
-                <span className="mr-1 text-emerald-400">●</span>
-                Suporte 24/7
+                <span className="mr-1 text-emerald-400">●</span> Suporte 24/7
               </Badge>
             </div>
           </div>
 
-          {/* Right Content - Phone Mockup */}
+          {/* Conteúdo Direito */}
           <div className="flex justify-center lg:justify-end">
-            <div className="relative">
-              {/* Glow effect */}
+            <div className="relative max-w-xs sm:max-w-sm md:max-w-md lg:max-w-full">
               <div className="absolute inset-0 scale-110 rounded-full bg-gradient-to-r from-emerald-500/20 to-blue-500/20 blur-3xl"></div>
-
-              <div className="relative">
-                <motion.div
-                  animate={{
-                    y: [0, -10, 0],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Number.POSITIVE_INFINITY,
-                    ease: "easeInOut",
-                  }}
-                >
-                  <Image
-                    src="/phone_image.svg"
-                    alt="Phone mockup"
-                    width={400}
-                    height={600}
-                    className="relative z-10"
-                    priority
-                  />
-                </motion.div>
-              </div>
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <Image
+                  src="/phone_image.svg"
+                  alt="Phone mockup"
+                  width={400}
+                  height={600}
+                  className="relative z-10 h-auto w-full max-w-full object-contain"
+                  priority
+                />
+              </motion.div>
             </div>
           </div>
         </div>

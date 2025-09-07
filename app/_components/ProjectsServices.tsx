@@ -38,20 +38,21 @@ export function ProjectsServices() {
           <h2 className="text-4xl font-bold text-white md:text-5xl">
             Meus Projetos
           </h2>
-          <p className="mx-auto mt-6 max-w-2xl text-xl text-gray-400">
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-400 sm:text-xl">
             Conheça alguns dos projetos que desenvolvi, cada um com sua própria
             identidade e propósito único.
           </p>
         </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Projects Grid Responsivo */}
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {projects.map((project) => (
-            <ProjectCard
+            <div
               key={project.id}
-              project={project}
-              onRatingAction={handleRating}
-            />
+              className="flex w-full justify-center" // centraliza o card no grid
+            >
+              <ProjectCard project={project} onRatingAction={handleRating} />
+            </div>
           ))}
         </div>
       </div>

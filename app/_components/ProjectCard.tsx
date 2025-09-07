@@ -58,15 +58,16 @@ export function ProjectCard({ project, onRatingAction }: ProjectCardProps) {
   );
 
   return (
-    <Card className="group overflow-hidden border-gray-800 bg-gray-900/50 backdrop-blur-sm transition-all duration-500 hover:scale-105 hover:bg-gray-900/70 hover:shadow-2xl">
+    <Card className="group mx-auto w-full max-w-sm overflow-hidden border-gray-800 bg-gray-900/50 backdrop-blur-sm transition-all duration-500 hover:scale-105 hover:bg-gray-900/70 hover:shadow-2xl sm:max-w-md md:max-w-lg">
       <CardContent className="p-0">
         <div className="relative overflow-hidden">
           <Image
             src={project.image || "/placeholder.svg"}
             alt={project.title}
-            width={350}
-            height={200}
-            className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110"
+            width={700}
+            height={400}
+            className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-110 sm:h-56 md:h-64"
+            style={{ maxWidth: "100%", height: "auto" }}
           />
           <div className="absolute inset-0 bg-black/20 transition-colors duration-300 group-hover:bg-black/10" />
           {project.isCompleted && (
@@ -78,7 +79,7 @@ export function ProjectCard({ project, onRatingAction }: ProjectCardProps) {
           )}
         </div>
 
-        <div className="p-6">
+        <div className="p-4 sm:p-6">
           <div className="mb-3">
             <Badge
               variant="secondary"
@@ -88,11 +89,11 @@ export function ProjectCard({ project, onRatingAction }: ProjectCardProps) {
             </Badge>
           </div>
 
-          <h3 className="mb-3 text-xl font-bold text-white transition-colors duration-300 group-hover:text-[#06C569]">
+          <h3 className="mb-3 text-lg font-bold text-white transition-colors duration-300 group-hover:text-[#06C569] sm:text-xl md:text-2xl">
             {project.title}
           </h3>
 
-          <p className="text-sm leading-relaxed text-gray-400">
+          <p className="text-xs leading-relaxed text-gray-400 sm:text-sm md:text-base">
             {project.description}
           </p>
 

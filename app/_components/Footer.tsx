@@ -3,7 +3,7 @@ import { Mail, Phone, MapPin } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="w-full bg-[#000000] px-6 py-16 text-white">
-      <div className="flex w-full flex-wrap justify-between gap-8">
+      <div className="mx-auto flex w-full max-w-[1280px] flex-col flex-wrap justify-between gap-8 md:flex-row">
         {/* Company Info */}
         <div className="min-w-[200px] flex-1 space-y-4">
           <h3 className="text-xl font-semibold">Tech Leonel Technology</h3>

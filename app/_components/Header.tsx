@@ -1,3 +1,4 @@
+// app/_components/Header.tsx
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -13,11 +14,10 @@ import Link from "next/link";
 import React from "react";
 
 const navigationItems = [
-  { name: "Início", href: "#top" },
-  { name: "Sobre mim", href: "#sobre" },
-  { name: "Serviços", href: "#servicos" },
+  { name: "Início", href: "#home" },
+  { name: "Meus Serviços", href: "#servicos" },
   { name: "Portfólio", href: "#portfolio" },
-  { name: "Contato", href: "#contato" },
+  { name: "Sobre Nós", href: "#sobre" },
   { name: "FAQ", href: "#faq" },
 ];
 
@@ -29,51 +29,64 @@ const Header = () => {
   React.useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      if (currentScrollY > lastScrollY.current && currentScrollY > 50) {
-        setHideHeader(true);
-      } else {
-        setHideHeader(false);
-      }
+      setHideHeader(
+        currentScrollY > lastScrollY.current && currentScrollY > 50,
+      );
       lastScrollY.current = currentScrollY;
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Rolagem suave com offset do header
+  const handleNavigation = (href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      const yOffset = -64; // altura do header sticky
+      const y =
+        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+    setIsOpen(false); // Fecha menu mobile
+  };
+
   return (
     <header
       className={`bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b border-gray-600 backdrop-blur transition-transform duration-300 ${
         hideHeader ? "-translate-y-full" : "translate-y-0"
       }`}
-      id="top"
     >
-      <div className="container mx-auto flex h-16 items-center justify-between">
-        {/* Logo */}
-        <div className="flex items-center space-x-2 py-1">
-          <Link href="#top" className="flex items-center space-x-2">
-            <img src="/tl.svg" alt="logo" className="h-auto w-12" />
-            <span className="text-xl font-bold text-white">
+      <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        {/* Logo sempre visível */}
+        <div className="flex items-center gap-2">
+          <Link
+            href="#home"
+            onClick={() => handleNavigation("#home")}
+            className="flex items-center gap-2"
+          >
+            <img src="/tl.svg" alt="logo" className="h-10 w-auto" />
+            <span className="text-base font-bold text-white sm:text-lg lg:text-xl">
               Tech Leonel Technology
             </span>
           </Link>
         </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden items-center space-x-6 md:flex">
+        {/* Navegação Desktop */}
+        <nav className="hidden md:flex md:items-center md:gap-6">
           {navigationItems.map((item) => (
-            <Link
+            <button
               key={item.name}
-              href={item.href}
+              onClick={() => handleNavigation(item.href)}
               className="group relative text-sm font-medium text-white transition-colors hover:text-gray-300"
             >
               {item.name}
               <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full" />
-            </Link>
+            </button>
           ))}
         </nav>
 
-        {/* WhatsApp Button + Mobile Menu */}
-        <div className="flex items-center space-x-4">
+        {/* Ações e Menu Mobile */}
+        <div className="flex items-center gap-3">
           <Button
             asChild
             className="hidden border-0 bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg transition-all duration-300 hover:from-green-600 hover:to-green-700 hover:shadow-xl sm:inline-flex"
@@ -82,41 +95,43 @@ const Header = () => {
               href="https://wa.me/5545999214989"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center space-x-2"
+              className="flex items-center gap-2"
             >
               <MessageCircle className="h-4 w-4" />
               <span className="font-semibold">Dúvidas? Fale Conosco!</span>
             </Link>
           </Button>
 
-          {/* Mobile Menu */}
+          {/* Menu Mobile */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
                 <Menu className="h-5 w-5 text-white" />
-                <span className="sr-only">Toggle menu</span>
+                <span className="sr-only">Abrir menu</span>
               </Button>
             </SheetTrigger>
+
             <SheetContent
               side="right"
-              className="w-[300px] bg-black text-white sm:w-[400px]"
+              className="w-[85vw] max-w-sm bg-black text-white"
             >
               <SheetHeader>
-                <SheetTitle className="text-left text-white">
+                <SheetTitle className="text-left text-lg text-white">
                   Tech Leonel Technology
                 </SheetTitle>
               </SheetHeader>
+
               <div className="mt-6 flex flex-col space-y-4">
                 {navigationItems.map((item) => (
-                  <Link
+                  <button
                     key={item.name}
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className="rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-gray-800"
+                    onClick={() => handleNavigation(item.href)}
+                    className="rounded-md px-3 py-2 text-left text-sm font-medium md:hover:bg-gray-800"
                   >
                     {item.name}
-                  </Link>
+                  </button>
                 ))}
+
                 <div className="border-t border-gray-600 px-4 pt-4">
                   <Button
                     asChild
@@ -126,7 +141,7 @@ const Header = () => {
                       href="https://wa.me/5545999214989"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center space-x-2"
+                      className="flex items-center justify-center gap-2"
                       onClick={() => setIsOpen(false)}
                     >
                       <MessageCircle className="h-4 w-4" />

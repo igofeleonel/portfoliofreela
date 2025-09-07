@@ -17,28 +17,28 @@
   --secondary-foreground: oklch(1 0 0);
   --muted: oklch(0.556 0 0);
   --muted-foreground: oklch(1 0 0);
-  --accent: #7d4e0a; /* Substituído verde por marrom */
+  --accent: #22c55e; /* Verde */
   --accent-foreground: #0f0f0f;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.556 0 0);
   --input: oklch(0.2 0 0);
-  --ring: #7d4e0a; /* Substituído verde por marrom */
-  --chart-1: #7d4e0a; /* marrom */
-  --chart-2: #7d4e0a;
-  --chart-3: #7d4e0a;
-  --chart-4: #7d4e0a;
-  --chart-5: #7d4e0a;
+  --ring: #22c55e; /* Verde */
+  --chart-1: #22c55e;
+  --chart-2: #22c55e;
+  --chart-3: #22c55e;
+  --chart-4: #22c55e;
+  --chart-5: #22c55e;
   --radius: 0.5rem;
   --sidebar: #0f0f0f;
   --sidebar-foreground: oklch(1 0 0);
   --sidebar-primary: #0f0f0f;
   --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: #7d4e0a; /* marrom */
+  --sidebar-accent: #22c55e;
   --sidebar-accent-foreground: #0f0f0f;
   --sidebar-border: oklch(0.556 0 0);
-  --sidebar-ring: #7d4e0a; /* marrom */
-  --placeholder-brown: #7d4e0a; /* placeholder específico */
+  --sidebar-ring: #22c55e;
+  --placeholder-brown: #7d4e0a; /* Placeholder geral */
 }
 
 .dark {
@@ -54,27 +54,27 @@
   --secondary-foreground: oklch(1 0 0);
   --muted: oklch(0.556 0 0);
   --muted-foreground: oklch(1 0 0);
-  --accent: #7d4e0a;
+  --accent: #22c55e;
   --accent-foreground: #0f0f0f;
   --destructive: oklch(0.396 0.141 25.723);
   --destructive-foreground: oklch(0.637 0.237 25.331);
   --border: oklch(0.556 0 0);
   --input: oklch(0.2 0 0);
-  --ring: #7d4e0a;
-  --chart-1: #7d4e0a;
-  --chart-2: #7d4e0a;
-  --chart-3: #7d4e0a;
-  --chart-4: #7d4e0a;
-  --chart-5: #7d4e0a;
+  --ring: #22c55e;
+  --chart-1: #22c55e;
+  --chart-2: #22c55e;
+  --chart-3: #22c55e;
+  --chart-4: #22c55e;
+  --chart-5: #22c55e;
   --sidebar: #0f0f0f;
   --sidebar-foreground: oklch(1 0 0);
-  --sidebar-primary: #7d4e0a;
+  --sidebar-primary: #22c55e;
   --sidebar-primary-foreground: #0f0f0f;
-  --sidebar-accent: #7d4e0a;
+  --sidebar-accent: #22c55e;
   --sidebar-accent-foreground: oklch(1 0 0);
   --sidebar-border: oklch(0.556 0 0);
-  --sidebar-ring: #7d4e0a;
-  --placeholder-brown: #7d4e0a;
+  --sidebar-ring: #22c55e;
+  --placeholder-brown: #7d4e0a; /* Placeholder geral */
 }
 
 @theme inline {
@@ -115,30 +115,42 @@
   --color-sidebar-accent: var(--sidebar-accent);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-ring: var(--color-sidebar-ring);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
+    box-sizing: border-box; /* Corrige overflow inesperado */
+    margin: 0; /* Remove margens globais */
+    padding: 0; /* Remove padding global */
   }
 
-  /* Placeholder atualizado para marrom */
+  html,
+  body {
+    @apply bg-background text-foreground;
+    width: 100%; /* Garante largura correta */
+    overflow-x: hidden; /* Remove scroll lateral */
+  }
+
+  /* Placeholder geral */
   .placeholder-brown::placeholder {
     color: var(--placeholder-brown);
+  }
+
+  /* Placeholder específico do formulário */
+  .form-placeholder::placeholder {
+    color: #7d4e0a; /* marrom */
   }
 }
 
 @layer utilities {
   .bg-accent-gradient {
-    background: linear-gradient(135deg, #7d4e0a 0%, #7d4e0a 100%);
+    background: linear-gradient(135deg, #22c55e 0%, #22c55e 100%);
   }
 
   .text-accent-gradient {
-    background: linear-gradient(135deg, #7d4e0a 0%, #7d4e0a 100%);
+    background: linear-gradient(135deg, #22c55e 0%, #22c55e 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -146,10 +158,10 @@
   }
 
   .border-accent-gradient {
-    border-image: linear-gradient(135deg, #7d4e0a 0%, #7d4e0a 100%) 1;
+    border-image: linear-gradient(135deg, #22c55e 0%, #22c55e 100%) 1;
   }
 
   .text-accent-gradient-fallback {
-    color: #7d4e0a;
+    color: #22c55e; /* verde para textos normais */
   }
 }

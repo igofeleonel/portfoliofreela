@@ -15,22 +15,25 @@ export default function FAQSection() {
   };
 
   return (
-    <section className="px-4 py-16" style={{ backgroundColor: "#0F0F0F" }}>
-      <div className="mx-auto max-w-4xl">
+    <section
+      className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+      style={{ backgroundColor: "#0F0F0F" }}
+    >
+      <div className="mx-auto w-full max-w-4xl">
         {/* Header */}
         <div className="mb-12 text-center">
           <div className="mb-4 flex items-center justify-center gap-3">
             <div
-              className="rounded-full p-2"
+              className="rounded-full p-2 sm:p-3"
               style={{ backgroundColor: "#1192FC" }}
             >
-              <HelpCircle className="h-6 w-6 text-white" />
+              <HelpCircle className="h-6 w-6 text-white sm:h-8 sm:w-8" />
             </div>
-            <h2 className="text-4xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
               Perguntas <span style={{ color: "#1192FC" }}>Frequentes</span>
             </h2>
           </div>
-          <p className="mx-auto max-w-2xl text-lg text-gray-300">
+          <p className="mx-auto max-w-xl text-base text-gray-300 sm:max-w-2xl sm:text-lg">
             Tire suas dúvidas sobre nossos serviços e processo de trabalho
           </p>
         </div>
@@ -48,31 +51,28 @@ export default function FAQSection() {
             return (
               <div
                 key={item.id}
-                className="overflow-hidden rounded-lg"
-                style={{
-                  backgroundColor: "#0F0F0F",
-                  border: "1px solid rgba(255, 255, 255, 0.1)",
-                }}
+                className="overflow-hidden rounded-lg border border-white/10"
+                style={{ backgroundColor: "#0F0F0F" }}
               >
                 <button
                   onClick={() => toggleItem(item.id)}
-                  className="flex w-full items-center justify-between px-6 py-5 text-left"
+                  className="flex w-full items-center justify-between px-4 py-4 text-left sm:px-6 sm:py-5"
                 >
                   <h3
-                    className="pr-4 text-lg font-semibold transition-colors duration-300"
+                    className="pr-4 text-base font-semibold transition-colors duration-300 sm:text-lg"
                     style={{ color: isOpen ? "#05DF72" : "white" }}
                   >
                     {item.title}
                   </h3>
-                  <div
-                    className="transition-all duration-300"
-                    style={{
-                      transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                  <motion.div
+                    animate={{
+                      rotate: isOpen ? 180 : 0,
                       color: isOpen ? "#05DF72" : "white",
                     }}
+                    transition={{ duration: 0.3 }}
                   >
-                    <ChevronDown className="h-5 w-5 flex-shrink-0" />
-                  </div>
+                    <ChevronDown className="h-5 w-5 flex-shrink-0 sm:h-6 sm:w-6" />
+                  </motion.div>
                 </button>
 
                 <AnimatePresence>
@@ -84,8 +84,8 @@ export default function FAQSection() {
                       transition={{ duration: 0.3, ease: "easeInOut" }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-5">
-                        <p className="leading-relaxed text-gray-400">
+                      <div className="px-4 pb-4 sm:px-6 sm:pb-5">
+                        <p className="text-sm leading-relaxed text-gray-400 sm:text-base">
                           {item.content}
                         </p>
                       </div>

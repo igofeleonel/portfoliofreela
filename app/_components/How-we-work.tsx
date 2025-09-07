@@ -107,20 +107,20 @@ export default function ComoTrabalhamos() {
   return (
     <section
       ref={sectionRef}
-      className="relative min-h-screen overflow-hidden px-4 py-20"
-      style={{ backgroundColor: "#0F0F0F" }} // ✅ fundo aplicado corretamente
+      className="relative min-h-screen overflow-x-hidden px-4 py-20 sm:px-6 lg:px-8"
+      style={{ backgroundColor: "#0F0F0F" }}
     >
       <div className="mx-auto max-w-6xl">
         {/* Cabeçalho */}
         <div className="mb-20 text-center">
-          <h2 className="mb-6 text-5xl font-bold text-white md:text-6xl">
+          <h2 className="mb-6 text-4xl font-bold text-white sm:text-5xl md:text-6xl">
             Como{" "}
             <span className="relative" style={{ color: "#1377CD" }}>
               Trabalhamos
               <div className="absolute right-0 -bottom-2 left-0 h-1 bg-gradient-to-r from-transparent via-[#1377CD] to-transparent opacity-50" />
             </span>
           </h2>
-          <p className="mx-auto max-w-3xl text-xl leading-relaxed text-gray-300">
+          <p className="mx-auto max-w-3xl text-base leading-relaxed text-gray-300 sm:text-lg md:text-xl">
             Um processo transparente e eficiente para transformar sua ideia em
             realidade
           </p>
@@ -136,7 +136,7 @@ export default function ComoTrabalhamos() {
             />
           </div>
 
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-12 sm:space-y-16 md:space-y-24">
             {steps.map((step, index) => (
               <div
                 key={step.id}
@@ -171,13 +171,13 @@ export default function ComoTrabalhamos() {
 
                 {/* Card de conteúdo */}
                 <div
-                  className={`grid items-center gap-8 md:grid-cols-2 ${
+                  className={`grid items-center gap-6 sm:gap-8 md:grid-cols-2 ${
                     index % 2 === 0 ? "" : "md:grid-flow-col-dense"
                   }`}
                 >
                   <div className={`${index % 2 === 0 ? "" : "md:col-start-2"}`}>
                     <div
-                      className={`rounded-2xl border p-8 backdrop-blur-sm transition-all duration-700 hover:scale-105 ${
+                      className={`rounded-2xl border p-6 backdrop-blur-sm transition-all duration-700 hover:scale-105 sm:p-8 ${
                         visibleSteps.includes(step.id)
                           ? "border-[#1377CD]/30 bg-white/10 shadow-xl shadow-[#1377CD]/10"
                           : "border-gray-700/30 bg-white/5"
@@ -201,7 +201,7 @@ export default function ComoTrabalhamos() {
                           <div style={{ color: "#1377CD" }}>{step.icon}</div>
                         </div>
                         <div className="flex-1">
-                          <h3 className="mb-2 text-2xl font-bold text-white">
+                          <h3 className="mb-2 text-xl font-bold text-white sm:text-2xl">
                             {step.title}
                           </h3>
                           <div className="mb-4 flex items-center gap-2 text-gray-400">
@@ -219,7 +219,9 @@ export default function ComoTrabalhamos() {
 
                   {/* Espaço para layout alternado */}
                   <div
-                    className={`hidden md:block ${index % 2 === 0 ? "" : "md:col-start-1"}`}
+                    className={`hidden md:block ${
+                      index % 2 === 0 ? "" : "md:col-start-1"
+                    }`}
                   />
                 </div>
               </div>
@@ -228,10 +230,10 @@ export default function ComoTrabalhamos() {
         </div>
 
         {/* CTA final */}
-        <div className="mt-20 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#1377CD]/30 bg-white/10 px-6 py-3 backdrop-blur-sm">
+        <div className="mt-16 text-center sm:mt-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#1377CD]/30 bg-white/10 px-4 py-2 backdrop-blur-sm sm:px-6 sm:py-3">
             <div className="h-2 w-2 animate-pulse rounded-full bg-[#1377CD]" />
-            <span className="text-gray-300">
+            <span className="text-sm text-gray-300 sm:text-base">
               Pronto para começar seu projeto?
             </span>
           </div>

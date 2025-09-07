@@ -4,8 +4,6 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
-import emailJs from "@emailjs/browser";
-
 import {
   Form,
   FormControl,
@@ -80,13 +78,6 @@ export const ContactSection = () => {
 
   const onSubmit = async (data: FormSchema) => {
     try {
-      const templateParams = {
-        from_name: data.username,
-        email: data.email,
-        service: data.service,
-        message: data.message,
-      };
-
       toast({
         description: (
           <div className="flex items-center gap-2">
@@ -98,7 +89,6 @@ export const ContactSection = () => {
           </div>
         ),
       });
-
       console.log(data);
       form.reset();
     } catch (error) {
@@ -116,77 +106,61 @@ export const ContactSection = () => {
   };
 
   return (
-    <div id="contact" className="w-full">
-      <h1 className="mb-8 text-center text-4xl font-bold">
-        Entre em <span style={{ color: "#3679F5" }}>contato</span>
+    <div id="contact" className="w-full px-4 sm:px-6 lg:px-8">
+      <h1 className="mb-8 text-center text-3xl font-bold sm:text-4xl">
+        Entre em <span className="text-blue-600">contato</span>
       </h1>
 
-      <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-3">
+      <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
         {/* Coluna da esquerda */}
         <motion.div
-          className="mt-10 flex flex-col gap-4 md:col-span-1" // margem reduzida
-          initial={{ opacity: 0, x: -100 }}
+          className="mt-6 flex flex-col gap-4 md:col-span-1"
+          initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: -100 }}
           transition={{ duration: 0.5 }}
         >
-          <h3 className="text-lg font-semibold md:max-w-[500px] lg:text-3xl">
-            Vamos conversar sobre
-            <span className="pl-2 text-blue-600">seus próximos projetos</span>
+          <h3 className="text-lg font-semibold sm:text-xl md:text-2xl lg:text-3xl">
+            Vamos conversar sobre{" "}
+            <span className="text-blue-600">seus próximos projetos</span>
           </h3>
-
-          <p className="font-semibold md:text-sm">
+          <p className="text-sm font-medium sm:text-base">
             Pronto para transformar seus próximos projetos em realidade? Vamos
             conversar e criar algo incrível juntos!
           </p>
-
-          <div className="flex flex-col gap-4 p-2 lg:gap-6">
-            <span className="text-muted-foreground flex gap-2 text-sm">
-              <CircleCheck
-                size={20}
-                className="rounded-full border border-green-600 p-1 text-green-600"
-              />
-              <p>Desempenho e Velocidade Otimizados</p>
-            </span>
-            <span className="text-muted-foreground flex gap-2 text-sm">
-              <CircleCheck
-                size={20}
-                className="rounded-full border border-green-600 p-1 text-green-600"
-              />
-              <p>Design Profissional e Personalizado</p>
-            </span>
-            <span className="text-muted-foreground flex gap-2 text-sm">
-              <CircleCheck
-                size={20}
-                className="rounded-full border border-green-600 p-1 text-green-600"
-              />
-              <p>Experiência de Usuário</p>
-            </span>
-            <span className="text-muted-foreground flex gap-2 text-sm">
-              <CircleCheck
-                size={20}
-                className="rounded-full border border-green-600 p-1 text-green-600"
-              />
-              <p>Cumprimento de Prazos</p>
-            </span>
+          <div className="flex flex-col gap-3 sm:gap-4">
+            {[
+              "Desempenho e Velocidade Otimizados",
+              "Design Profissional e Personalizado",
+              "Experiência de Usuário",
+              "Cumprimento de Prazos",
+            ].map((text, idx) => (
+              <span
+                key={idx}
+                className="text-muted-foreground flex items-center gap-2 text-sm sm:text-base"
+              >
+                <CircleCheck
+                  size={18}
+                  className="rounded-full border border-green-600 p-1 text-green-600"
+                />
+                {text}
+              </span>
+            ))}
           </div>
         </motion.div>
 
         {/* Formulário */}
         <motion.div
-          className="mt-10 md:col-span-2" // margem reduzida
-          initial={{ opacity: 0, x: 100 }}
+          className="mt-6 md:col-span-2"
+          initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 100 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
+          transition={{ duration: 0.5, delay: 0.3 }}
         >
           <Form {...form}>
             <form
               onSubmit={form.handleSubmit(onSubmit)}
-              className="flex h-full flex-col justify-between gap-4"
+              className="flex w-full flex-col gap-4"
             >
-              <div className="grid gap-4 md:grid-cols-2">
-                {/* Nome */}
+              <div className="grid gap-4 sm:grid-cols-2">
                 <FormField
                   control={form.control}
                   name="username"
@@ -200,8 +174,6 @@ export const ContactSection = () => {
                     </FormItem>
                   )}
                 />
-
-                {/* Email */}
                 <FormField
                   control={form.control}
                   name="email"
@@ -215,8 +187,6 @@ export const ContactSection = () => {
                     </FormItem>
                   )}
                 />
-
-                {/* Telefone */}
                 <FormField
                   control={form.control}
                   name="telephone"
@@ -230,8 +200,6 @@ export const ContactSection = () => {
                     </FormItem>
                   )}
                 />
-
-                {/* Serviço */}
                 <FormField
                   control={form.control}
                   name="service"
@@ -248,7 +216,7 @@ export const ContactSection = () => {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {SERVICE_DATA.map((service: Service) => (
+                          {SERVICE_DATA.map((service) => (
                             <SelectItem key={service.id} value={service.title}>
                               {service.title}
                             </SelectItem>
@@ -259,9 +227,7 @@ export const ContactSection = () => {
                     </FormItem>
                   )}
                 />
-
-                {/* Mensagem */}
-                <div className="-mt-2 md:col-span-2">
+                <div className="sm:col-span-2">
                   <FormField
                     control={form.control}
                     name="message"
@@ -280,12 +246,10 @@ export const ContactSection = () => {
                     )}
                   />
                 </div>
-
-                {/* Botão */}
-                <div className="flex justify-end md:col-span-2">
+                <div className="flex justify-end sm:col-span-2">
                   <Button
                     type="submit"
-                    className="bg-[#1192FC] px-4 py-2 text-white hover:bg-[#1192FC] hover:text-white focus-visible:ring-0"
+                    className="bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 focus:ring-0"
                     disabled={isSubmitting}
                   >
                     {isSubmitting && (
