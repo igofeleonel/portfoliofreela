@@ -54,7 +54,7 @@ export default function HeroSection() {
           <div className="space-y-8 text-center lg:text-left">
             <Badge
               variant="secondary"
-              className="mx-auto flex items-center gap-2 border-blue-600/30 bg-blue-600/20 px-4 py-2 text-sm font-medium text-blue-400 lg:mx-0"
+              className="mx-auto mt-10 flex items-center gap-2 border-blue-600/30 bg-blue-600/20 px-4 py-2 text-sm font-medium text-blue-400 lg:mx-0"
             >
               <Sparkles className="h-5 w-5" />
               Desenvolvimento de sites

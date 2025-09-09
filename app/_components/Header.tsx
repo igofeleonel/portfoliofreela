@@ -1,161 +1,145 @@
-// app/_components/Header.tsx
 "use client";
 
-import { Button } from "@/components/ui/button";
 import {
   Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
   SheetTrigger,
+  SheetContent,
+  SheetClose,
 } from "@/components/ui/sheet";
 import { Menu, MessageCircle } from "lucide-react";
-import Link from "next/link";
-import React from "react";
+import { Button } from "@/components/ui/button";
+import { useCallback, useEffect, useState } from "react";
 
-const navigationItems = [
-  { name: "Início", href: "#home" },
-  { name: "Meus Serviços", href: "#servicos" },
-  { name: "Portfólio", href: "#portfolio" },
-  { name: "Sobre Nós", href: "#sobre" },
-  { name: "FAQ", href: "#faq" },
+const links = [
+  { id: "home", label: "Início" },
+  { id: "servicos", label: "Meus Serviços" },
+  { id: "portfolio", label: "Portfólio" },
+  { id: "sobre", label: "Sobre Nós" },
+  { id: "faq", label: "FAQ" },
+  { id: "contato", label: "Entre em Contato" },
 ];
 
-const Header = () => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const [hideHeader, setHideHeader] = React.useState(false);
-  const lastScrollY = React.useRef(0);
+export default function Header() {
+  const [hidden, setHidden] = useState(false);
+  const [lastScroll, setLastScroll] = useState(0);
 
-  React.useEffect(() => {
+  // Esconde/mostra ao dar scroll
+  useEffect(() => {
     const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      setHideHeader(
-        currentScrollY > lastScrollY.current && currentScrollY > 50,
-      );
-      lastScrollY.current = currentScrollY;
+      const current = window.scrollY;
+      if (current > lastScroll && current > 80) {
+        setHidden(true);
+      } else {
+        setHidden(false);
+      }
+      setLastScroll(current);
     };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [lastScroll]);
 
-  // Rolagem suave com offset do header
-  const handleNavigation = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      const yOffset = -64; // altura do header sticky
-      const y =
-        element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: "smooth" });
+  const handleNav = useCallback((e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    setIsOpen(false); // Fecha menu mobile
-  };
+  }, []);
 
   return (
     <header
-      className={`bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b border-gray-600 backdrop-blur transition-transform duration-300 ${
-        hideHeader ? "-translate-y-full" : "translate-y-0"
+      className={`fixed top-0 left-0 z-50 flex h-16 w-full items-center bg-[#0F0F0F]/90 px-6 text-white backdrop-blur transition-transform duration-300 ${
+        hidden ? "-translate-y-full" : "translate-y-0"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo sempre visível */}
-        <div className="flex items-center gap-2">
-          <Link
-            href="#home"
-            onClick={() => handleNavigation("#home")}
-            className="flex items-center gap-2"
+      {/* Logo */}
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={(e) => handleNav(e as any, "home")}
+          className="flex items-center gap-2"
+        >
+          <img src="/tl.svg" alt="logo" className="h-10 w-auto" />
+          <span className="text-lg font-bold">Tech Leonel Technology</span>
+        </button>
+      </div>
+
+      {/* Desktop Links Centralizados */}
+      <nav className="hidden flex-1 justify-center gap-8 lg:flex">
+        {links.map((link) => (
+          <a
+            key={link.id}
+            href={`#${link.id}`}
+            onClick={(e) => handleNav(e, link.id)}
+            className="transition hover:text-gray-300"
           >
-            <img src="/tl.svg" alt="logo" className="h-10 w-auto" />
-            <span className="text-base font-bold text-white sm:text-lg lg:text-xl">
-              Tech Leonel Technology
-            </span>
-          </Link>
-        </div>
+            {link.label}
+          </a>
+        ))}
+      </nav>
 
-        {/* Navegação Desktop */}
-        <nav className="hidden md:flex md:items-center md:gap-6">
-          {navigationItems.map((item) => (
-            <button
-              key={item.name}
-              onClick={() => handleNavigation(item.href)}
-              className="group relative text-sm font-medium text-white transition-colors hover:text-gray-300"
-            >
-              {item.name}
-              <span className="absolute -bottom-1 left-0 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full" />
-            </button>
-          ))}
-        </nav>
-
-        {/* Ações e Menu Mobile */}
-        <div className="flex items-center gap-3">
-          <Button
-            asChild
-            className="hidden border-0 bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg transition-all duration-300 hover:from-green-600 hover:to-green-700 hover:shadow-xl sm:inline-flex"
+      {/* Botão WhatsApp no Desktop */}
+      <div className="hidden items-center lg:flex">
+        <Button
+          asChild
+          className="h-9 border-0 bg-gradient-to-r from-green-500 to-green-600 px-3 text-sm text-white shadow-lg hover:from-green-600 hover:to-green-700"
+        >
+          <a
+            href="https://wa.me/5545999214989"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5"
           >
-            <Link
-              href="https://wa.me/5545999214989"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2"
-            >
-              <MessageCircle className="h-4 w-4" />
-              <span className="font-semibold">Dúvidas? Fale Conosco!</span>
-            </Link>
-          </Button>
+            <MessageCircle className="h-4 w-4" />
+            Meu WhatsApp
+          </a>
+        </Button>
+      </div>
 
-          {/* Menu Mobile */}
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="md:hidden">
-                <Menu className="h-5 w-5 text-white" />
-                <span className="sr-only">Abrir menu</span>
-              </Button>
-            </SheetTrigger>
-
-            <SheetContent
-              side="right"
-              className="w-[85vw] max-w-sm bg-black text-white"
-            >
-              <SheetHeader>
-                <SheetTitle className="text-left text-lg text-white">
-                  Tech Leonel Technology
-                </SheetTitle>
-              </SheetHeader>
-
-              <div className="mt-6 flex flex-col space-y-4">
-                {navigationItems.map((item) => (
+      {/* Mobile Menu */}
+      <div className="ml-auto flex items-center lg:hidden">
+        <Sheet>
+          <SheetTrigger>
+            <Button variant="ghost" size="icon" type="button">
+              <Menu className="h-6 w-6 text-white" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="bg-[#0F0F0F] text-white">
+            <nav className="mt-10 flex flex-col gap-6 pl-4">
+              {links.map((link) => (
+                <SheetClose asChild key={link.id}>
                   <button
-                    key={item.name}
-                    onClick={() => handleNavigation(item.href)}
-                    className="rounded-md px-3 py-2 text-left text-sm font-medium md:hover:bg-gray-800"
+                    type="button"
+                    onClick={(e) => handleNav(e, link.id)}
+                    className="text-left text-lg transition hover:text-gray-300"
                   >
-                    {item.name}
+                    {link.label}
                   </button>
-                ))}
+                </SheetClose>
+              ))}
 
-                <div className="border-t border-gray-600 px-4 pt-4">
-                  <Button
-                    asChild
-                    className="w-full border-0 bg-gradient-to-r from-green-500 to-green-600 text-white shadow-lg transition-all duration-200 hover:from-green-600 hover:to-green-700 hover:shadow-xl"
+              {/* WhatsApp dentro do menu - Centralizado */}
+              <div className="mt-6 flex justify-center border-t border-gray-700 pt-6">
+                <Button
+                  asChild
+                  className="h-9 w-[90%] border-0 bg-gradient-to-r from-green-500 to-green-600 px-4 text-sm text-white shadow-lg hover:from-green-600 hover:to-green-700"
+                >
+                  <a
+                    href="https://wa.me/5545999214989"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2"
                   >
-                    <Link
-                      href="https://wa.me/5545999214989"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center gap-2"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      <MessageCircle className="h-4 w-4" />
-                      <span>Meu WhatsApp</span>
-                    </Link>
-                  </Button>
-                </div>
+                    <MessageCircle className="h-4 w-4" />
+                    Meu WhatsApp
+                  </a>
+                </Button>
               </div>
-            </SheetContent>
-          </Sheet>
-        </div>
+            </nav>
+          </SheetContent>
+        </Sheet>
       </div>
     </header>
   );
-};
-
-export default Header;
+}

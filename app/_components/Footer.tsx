@@ -36,13 +36,13 @@ export default function Footer() {
           <h4 className="text-lg font-medium">Institucional</h4>
           <nav className="space-y-2">
             <a
-              href="#"
+              href="#home"
               className="block text-sm text-gray-300 hover:text-white"
             >
               Home
             </a>
             <a
-              href="#"
+              href="#aboutus"
               className="block text-sm text-gray-300 hover:text-white"
             >
               Sobre Nós
@@ -62,9 +62,7 @@ export default function Footer() {
             <a
               href="#"
               className="block text-sm text-gray-300 hover:text-white"
-            >
-              Contato
-            </a>
+            ></a>
           </nav>
         </div>
 

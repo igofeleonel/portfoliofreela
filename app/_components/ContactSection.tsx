@@ -128,7 +128,7 @@ export const ContactSection = () => {
       <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-3">
         {/* Coluna da esquerda */}
         <motion.div
-          className="mt-6 flex flex-col gap-4 md:col-span-1"
+          className="mt-6 mb-12 flex flex-col gap-4 md:col-span-1"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5 }}
@@ -164,7 +164,7 @@ export const ContactSection = () => {
 
         {/* Formulário */}
         <motion.div
-          className="mt-6 md:col-span-2"
+          className="mt-6 mb-12 md:col-span-2" // <- Adicionado mb-12 para espaçamento inferior
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
@@ -260,7 +260,9 @@ export const ContactSection = () => {
                     )}
                   />
                 </div>
-                <div className="flex justify-end sm:col-span-2">
+
+                {/* Botão de envio com espaço inferior */}
+                <div className="mt-4 flex justify-end sm:col-span-2">
                   <Button
                     type="submit"
                     className="bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 focus:ring-0"

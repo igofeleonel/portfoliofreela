@@ -1,4 +1,3 @@
-// app/page.tsx
 "use client";
 
 import Header from "./_components/Header";
@@ -10,6 +9,7 @@ import Howwework from "./_components/How-we-work";
 import FaqSection from "./_components/Faq-section";
 import { ContactSection } from "./_components/ContactSection";
 import { ButtonTop } from "./_components/Button-fixed-for-top";
+import WhatAppButton from "./_components/WhatsAppButton";
 import WhatsAppButton from "./_components/WhatsAppButton";
 
 export default function Home() {
