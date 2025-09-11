@@ -1,16 +1,14 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { dirname } from "path";
 import { fileURLToPath } from "url";
 import { FlatCompat } from "@eslint/eslintrc";
-import parserTS from "@typescript-eslint/parser";
 import pluginTS from "@typescript-eslint/eslint-plugin";
-import pluginReact from "eslint-plugin-react";
-import pluginReactHooks from "eslint-plugin-react-hooks";
+import parserTS from "@typescript-eslint/parser";
 import pluginImport from "eslint-plugin-import";
 import pluginA11y from "eslint-plugin-jsx-a11y";
-import pluginUnusedImports from "eslint-plugin-unused-imports";
 import pluginPrettier from "eslint-plugin-prettier";
-import pluginNext from "eslint-plugin-next";
+import pluginReact from "eslint-plugin-react";
+import pluginReactHooks from "eslint-plugin-react-hooks";
+import pluginUnusedImports from "eslint-plugin-unused-imports";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -21,14 +19,14 @@ const compat = new FlatCompat({
 
 // eslint-disable-next-line import/no-anonymous-default-export
 export default [
-  // Ignorados
+  // Ignorar pastas
   {
     ignores: ["node_modules/**", ".next/**", "out/**"],
   },
 
-  // Configs base (equivalente ao extends em flat)
+  // Configurações base (equivalente a extends)
   ...compat.extends(
-    "next/core-web-vitals",
+    "next/core-web-vitals", // Regras recomendadas do Next.js
     "plugin:@typescript-eslint/recommended",
     "plugin:react/recommended",
     "plugin:jsx-a11y/recommended",
@@ -83,7 +81,7 @@ export default [
     },
   },
 
-  // Importações organizadas
+  // Organização de importações
   {
     plugins: {
       import: pluginImport,
@@ -117,7 +115,14 @@ export default [
     },
   },
 
-  // Prettier (separadamente, para garantir)
+  // Acessibilidade
+  {
+    plugins: {
+      "jsx-a11y": pluginA11y,
+    },
+  },
+
+  // Prettier
   {
     plugins: {
       prettier: pluginPrettier,

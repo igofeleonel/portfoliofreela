@@ -15,11 +15,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Metadata com Open Graph e Twitter card usando favicon
 export const metadata: Metadata = {
   title: "Tech Leonel Technology",
   description:
     "Transforme sua presença digital com sites modernos e Landing Pages de alta conversão. A Tech Leonel Technology une design, performance e estratégias de marketing para destacar o seu negócio online.",
+  icons: {
+    icon: "/favicon.ico",
+  },
   openGraph: {
     title: "Tech Leonel Technology",
     description:
@@ -30,8 +32,8 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://seudominio.com/favicon.ico", // usa o favicon
-        width: 64, // tamanho do favicon
+        url: "/favicon.ico",
+        width: 64,
         height: 64,
         alt: "Tech Leonel Technology",
       },
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tech Leonel Technology",
     description: "Desenvolvimento Sites Profissionais",
-    images: ["https://seudominio.com/favicon.ico"], // mesma imagem
+    images: ["/favicon.ico"],
   },
 };
 
