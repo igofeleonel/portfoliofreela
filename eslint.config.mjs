@@ -1,32 +1,25 @@
-import { dirname } from "path";
-import { fileURLToPath } from "url";
-import { FlatCompat } from "@eslint/eslintrc";
-import pluginTS from "@typescript-eslint/eslint-plugin";
-import parserTS from "@typescript-eslint/parser";
-import pluginImport from "eslint-plugin-import";
-import pluginA11y from "eslint-plugin-jsx-a11y";
-import pluginPrettier from "eslint-plugin-prettier";
-import pluginReact from "eslint-plugin-react";
-import pluginReactHooks from "eslint-plugin-react-hooks";
-import pluginUnusedImports from "eslint-plugin-unused-imports";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+// .eslintrc.cjs
+const { FlatCompat } = require("@eslint/eslintrc");
+const pluginTS = require("@typescript-eslint/eslint-plugin");
+const parserTS = require("@typescript-eslint/parser");
+const pluginImport = require("eslint-plugin-import");
+const pluginA11y = require("eslint-plugin-jsx-a11y");
+const pluginPrettier = require("eslint-plugin-prettier");
+const pluginReact = require("eslint-plugin-react");
+const pluginReactHooks = require("eslint-plugin-react-hooks");
+const pluginUnusedImports = require("eslint-plugin-unused-imports");
 
 const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-// eslint-disable-next-line import/no-anonymous-default-export
-export default [
+module.exports = [
   // Ignorar pastas
-  {
-    ignores: ["node_modules/**", ".next/**", "out/**"],
-  },
+  { ignores: ["node_modules/**", ".next/**", "out/**"] },
 
-  // Configurações base (equivalente a extends)
+  // Configurações base
   ...compat.extends(
-    "next/core-web-vitals", // Regras recomendadas do Next.js
+    "next/core-web-vitals",
     "plugin:@typescript-eslint/recommended",
     "plugin:react/recommended",
     "plugin:jsx-a11y/recommended",
@@ -35,14 +28,19 @@ export default [
     "plugin:prettier/recommended",
   ),
 
+  // Regras globais
+  {
+    rules: {
+      "linebreak-style": "off", // <- Remove Delete CR em todos os arquivos
+    },
+  },
+
   // TypeScript
   {
     files: ["**/*.ts", "**/*.tsx"],
     languageOptions: {
       parser: parserTS,
-      parserOptions: {
-        project: "./tsconfig.json",
-      },
+      parserOptions: { project: "./tsconfig.json" },
     },
     plugins: {
       "@typescript-eslint": pluginTS,
@@ -69,10 +67,7 @@ export default [
   // React e Hooks
   {
     files: ["**/*.tsx"],
-    plugins: {
-      react: pluginReact,
-      "react-hooks": pluginReactHooks,
-    },
+    plugins: { react: pluginReact, "react-hooks": pluginReactHooks },
     rules: {
       "react/react-in-jsx-scope": "off",
       "react/jsx-uses-react": "off",
@@ -81,11 +76,9 @@ export default [
     },
   },
 
-  // Organização de importações
+  // Import order
   {
-    plugins: {
-      import: pluginImport,
-    },
+    plugins: { import: pluginImport },
     rules: {
       "import/order": [
         "warn",
@@ -99,36 +92,21 @@ export default [
             "index",
           ],
           pathGroups: [
-            {
-              pattern: "react",
-              group: "external",
-              position: "before",
-            },
+            { pattern: "react", group: "external", position: "before" },
           ],
           pathGroupsExcludedImportTypes: ["react"],
-          alphabetize: {
-            order: "asc",
-            caseInsensitive: true,
-          },
+          alphabetize: { order: "asc", caseInsensitive: true },
         },
       ],
     },
   },
 
   // Acessibilidade
-  {
-    plugins: {
-      "jsx-a11y": pluginA11y,
-    },
-  },
+  { plugins: { "jsx-a11y": pluginA11y } },
 
   // Prettier
   {
-    plugins: {
-      prettier: pluginPrettier,
-    },
-    rules: {
-      "prettier/prettier": "warn",
-    },
+    plugins: { prettier: pluginPrettier },
+    rules: { "prettier/prettier": "warn" },
   },
 ];

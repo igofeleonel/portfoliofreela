@@ -1,4 +1,3 @@
-// app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -26,7 +25,6 @@ export const metadata: Metadata = {
     title: "Tech Leonel Technology",
     description:
       "Desenvolvimento Sites Profissionais | Landing Page | Sites de Alta Conversão | Sistemas personalizados | Site Empresarial",
-    url: "https://seudominio.com",
     siteName: "Tech Leonel Technology",
     locale: "pt_BR",
     type: "website",

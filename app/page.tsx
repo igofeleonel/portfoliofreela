@@ -1,15 +1,14 @@
 "use client";
 
+import AboutUs from "./_components/About-us";
+import { ButtonTop } from "./_components/Button-fixed-for-top";
+import { ContactSection } from "./_components/ContactSection";
+import FaqSection from "./_components/Faq-section";
 import Header from "./_components/Header";
 import HeroSection from "./_components/Hero-section";
-import ServiceCardsCustom from "./_components/Service-cards-custom";
-import { ProjectsServices } from "./_components/ProjectsServices";
-import AboutUs from "./_components/About-us";
 import Howwework from "./_components/How-we-work";
-import FaqSection from "./_components/Faq-section";
-import { ContactSection } from "./_components/ContactSection";
-import { ButtonTop } from "./_components/Button-fixed-for-top";
-import WhatAppButton from "./_components/WhatsAppButton";
+import { ProjectsServices } from "./_components/ProjectsServices";
+import ServiceCardsCustom from "./_components/Service-cards-custom";
 import WhatsAppButton from "./_components/WhatsAppButton";
 
 export default function Home() {
