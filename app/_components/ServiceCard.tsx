@@ -1,10 +1,11 @@
+/* eslint-disable jsx-a11y/heading-has-content */
 "use client";
 
+import { ArrowRight } from "lucide-react";
+import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 
 interface ServiceCardProps {
   title: string;

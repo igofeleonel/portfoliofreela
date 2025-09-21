@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown, HelpCircle } from "lucide-react";
 import { FAQ_DATA } from "../_constants/faq";
 
 export default function FAQSection() {
@@ -56,7 +56,7 @@ export default function FAQSection() {
               >
                 <button
                   onClick={() => toggleItem(item.id)}
-                  className="flex w-full items-center justify-between px-4 py-4 text-left sm:px-6 sm:py-5"
+                  className="flex w-full cursor-pointer items-center justify-between px-4 py-4 text-left sm:px-6 sm:py-5"
                 >
                   <h3
                     className="pr-4 text-base font-semibold transition-colors duration-300 sm:text-lg"

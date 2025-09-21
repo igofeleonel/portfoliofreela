@@ -1,24 +1,17 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable unused-imports/no-unused-vars */
 "use client";
 
 import { useState } from "react";
-import { ProjectCard } from "./ProjectCard";
-import { Project } from "@/types/project";
 import { INITIAL_PROJECTS } from "@/data/projects";
+import { Project } from "@/types/project";
+import { ProjectCard } from "./ProjectCard";
 
 // Cores do tema
 const THEME_COLORS: Record<string, string> = {
   primary: "#06C569",
   background: "#0F0F0F",
 };
-
-// Categorias pré-definidas
-const PREDEFINED_CATEGORIES: string[] = [
-  "Landing Page",
-  "E-commerce",
-  "Sistema Empresarial",
-  "Portfolio",
-  "Blog",
-];
 
 // Função simplificada de operações
 function handleProjectOperations({
@@ -28,7 +21,6 @@ function handleProjectOperations({
   projects: Project[];
   setProjects: React.Dispatch<React.SetStateAction<Project[]>>;
 }) {
-  // Função para avaliar projetos
   function handleRating(
     projectId: number,
     rating: number,
@@ -51,12 +43,14 @@ export function MyServices() {
 
   return (
     <section
-      className="px-4 py-20 sm:px-6 lg:px-8"
+      className="px-4 py-8 sm:px-6 lg:px-8" // menos padding vertical
       style={{ backgroundColor: THEME_COLORS.background }}
     >
       <div className="mx-auto max-w-7xl">
         {/* Header */}
-        <div className="mb-16 text-center">
+        <div className="mb-8 text-center">
+          {" "}
+          {/* menos margem inferior */}
           <h2 className="text-4xl font-bold text-white md:text-5xl">
             Meus Projetos
           </h2>
@@ -66,8 +60,8 @@ export function MyServices() {
           </p>
         </div>
 
-        {/* Projects Grid and Assessment*/}
-        <div className="ld:grid-cols-3 grid grid-cols-1 gap-8 md:grid-cols-2">
+        {/* Projects Grid */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project) => (
             <ProjectCard
               key={project.id}

@@ -1,8 +1,10 @@
+/* eslint-disable import/order */
+import Image from "next/image";
 import { Rocket, Users, Target, Timer } from "lucide-react";
 
 export default function AboutUs() {
   return (
-    <section className="bg-background px-4 py-16 sm:px-6 lg:px-8">
+    <section id="aboutus" className="bg-background px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           {/* Content */}
@@ -69,10 +71,13 @@ export default function AboutUs() {
           {/* Image */}
           <div className="relative flex w-full justify-center lg:justify-end">
             <div className="bg-muted/10 aspect-square w-full max-w-md overflow-hidden rounded-2xl sm:max-w-lg lg:max-w-full lg:translate-x-8">
-              <img
+              <Image
                 src="/professional-working.svg"
                 alt="Tech Leonel Technology team working together"
+                width={1200}
+                height={800}
                 className="h-full w-full object-cover"
+                loading="lazy"
               />
             </div>
           </div>

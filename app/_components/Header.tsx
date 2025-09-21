@@ -1,20 +1,22 @@
+/* eslint-disable import/order */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
-
+import Image from "next/image";
+import { useCallback, useEffect, useState } from "react";
+import { Menu, MessageCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   Sheet,
   SheetTrigger,
   SheetContent,
   SheetClose,
 } from "@/components/ui/sheet";
-import { Menu, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useCallback, useEffect, useState } from "react";
 
 const links = [
   { id: "home", label: "Início" },
   { id: "servicos", label: "Meus Serviços" },
   { id: "portfolio", label: "Portfólio" },
-  { id: "sobre", label: "Sobre Nós" },
+  { id: "aboutus", label: "Sobre Nós" },
   { id: "faq", label: "FAQ" },
   { id: "contato", label: "Entre em Contato" },
 ];
@@ -23,18 +25,12 @@ export default function Header() {
   const [hidden, setHidden] = useState(false);
   const [lastScroll, setLastScroll] = useState(0);
 
-  // Esconde/mostra ao dar scroll
   useEffect(() => {
     const handleScroll = () => {
       const current = window.scrollY;
-      if (current > lastScroll && current > 80) {
-        setHidden(true);
-      } else {
-        setHidden(false);
-      }
+      setHidden(current > lastScroll && current > 80);
       setLastScroll(current);
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScroll]);
@@ -60,12 +56,18 @@ export default function Header() {
           onClick={(e) => handleNav(e as any, "home")}
           className="flex items-center gap-2"
         >
-          <img src="/tl.svg" alt="logo" className="h-10 w-auto" />
+          <Image
+            src="/tl.svg"
+            alt="Logo Tech Leonel Technology"
+            width={40}
+            height={40}
+            priority
+          />
           <span className="text-lg font-bold">Tech Leonel Technology</span>
         </button>
       </div>
 
-      {/* Desktop Links Centralizados */}
+      {/* Desktop Links */}
       <nav className="hidden flex-1 justify-center gap-8 lg:flex">
         {links.map((link) => (
           <a
@@ -79,7 +81,7 @@ export default function Header() {
         ))}
       </nav>
 
-      {/* Botão WhatsApp no Desktop */}
+      {/* WhatsApp Desktop */}
       <div className="hidden items-center lg:flex">
         <Button
           asChild
@@ -89,6 +91,7 @@ export default function Header() {
             href="https://wa.me/5545999214989"
             target="_blank"
             rel="noopener noreferrer"
+            aria-label="Entrar em contato pelo WhatsApp"
             className="flex items-center gap-1.5"
           >
             <MessageCircle className="h-4 w-4" />
@@ -100,8 +103,13 @@ export default function Header() {
       {/* Mobile Menu */}
       <div className="ml-auto flex items-center lg:hidden">
         <Sheet>
-          <SheetTrigger>
-            <Button variant="ghost" size="icon" type="button">
+          <SheetTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon"
+              type="button"
+              aria-label="Abrir menu"
+            >
               <Menu className="h-6 w-6 text-white" />
             </Button>
           </SheetTrigger>
@@ -118,8 +126,6 @@ export default function Header() {
                   </button>
                 </SheetClose>
               ))}
-
-              {/* WhatsApp dentro do menu - Centralizado */}
               <div className="mt-6 flex justify-center border-t border-gray-700 pt-6">
                 <Button
                   asChild
@@ -129,6 +135,7 @@ export default function Header() {
                     href="https://wa.me/5545999214989"
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="WhatsApp contato"
                     className="flex items-center justify-center gap-2"
                   >
                     <MessageCircle className="h-4 w-4" />

@@ -1,7 +1,5 @@
 "use client";
 
-import { ProjectFormData } from "@/types/project";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -9,6 +7,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { ProjectFormData } from "@/types/project";
 import { Input } from "./input";
 
 interface ProjectFormProps {

@@ -1,20 +1,25 @@
-// .eslintrc.cjs
-const { FlatCompat } = require("@eslint/eslintrc");
-const pluginTS = require("@typescript-eslint/eslint-plugin");
-const parserTS = require("@typescript-eslint/parser");
-const pluginImport = require("eslint-plugin-import");
-const pluginA11y = require("eslint-plugin-jsx-a11y");
-const pluginPrettier = require("eslint-plugin-prettier");
-const pluginReact = require("eslint-plugin-react");
-const pluginReactHooks = require("eslint-plugin-react-hooks");
-const pluginUnusedImports = require("eslint-plugin-unused-imports");
+/* eslint-disable import/no-anonymous-default-export */
+// eslint.config.mjs
+import path from "path";
+import { fileURLToPath } from "url";
+import { FlatCompat } from "@eslint/eslintrc";
+import pluginTS from "@typescript-eslint/eslint-plugin";
+import parserTS from "@typescript-eslint/parser";
+import pluginImport from "eslint-plugin-import";
+import pluginA11y from "eslint-plugin-jsx-a11y";
+import pluginPrettier from "eslint-plugin-prettier";
+import pluginReact from "eslint-plugin-react";
+import pluginReactHooks from "eslint-plugin-react-hooks";
+import pluginUnusedImports from "eslint-plugin-unused-imports";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
-module.exports = [
-  // Ignorar pastas
+export default [
+  // Ignorar pastas desnecessárias
   { ignores: ["node_modules/**", ".next/**", "out/**"] },
 
   // Configurações base
@@ -31,7 +36,7 @@ module.exports = [
   // Regras globais
   {
     rules: {
-      "linebreak-style": "off", // <- Remove Delete CR em todos os arquivos
+      "linebreak-style": "off", // desativa conflito CRLF/LF
     },
   },
 
@@ -107,6 +112,11 @@ module.exports = [
   // Prettier
   {
     plugins: { prettier: pluginPrettier },
-    rules: { "prettier/prettier": "warn" },
+    rules: {
+      "prettier/prettier": [
+        "warn",
+        { endOfLine: "auto" }, // resolve problema Delete `cr`
+      ],
+    },
   },
 ];

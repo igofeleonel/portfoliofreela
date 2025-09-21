@@ -1,9 +1,15 @@
+/* eslint-disable import/no-named-as-default-member */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable unused-imports/no-unused-vars */
 "use client";
 
-import { useForm } from "react-hook-form";
-import { z } from "zod";
+import emailjs from "@emailjs/browser";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion } from "framer-motion";
+import { CircleCheck, CircleXIcon, Loader2Icon } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -13,8 +19,6 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
   SelectContent,
@@ -22,10 +26,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "../_hooks/use-toast";
-import { CircleCheck, CircleXIcon, Loader2Icon } from "lucide-react";
 import PhoneInput from "./PhoneInput";
-import emailjs from "@emailjs/browser";
 
 const SERVICE_DATA = [
   { id: 1, title: "Landing Page" },

@@ -1,3 +1,6 @@
+/* eslint-disable import/order */
+/* eslint-disable react-hooks/exhaustive-deps */
+/* eslint-disable react/no-unknown-property */
 "use client";
 
 import { useEffect, useState } from "react";

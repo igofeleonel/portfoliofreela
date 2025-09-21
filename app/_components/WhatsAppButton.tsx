@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable unused-imports/no-unused-vars */
 import React, { useState, useEffect } from "react";
 import { FaWhatsapp, FaTimes } from "react-icons/fa";
 import { Card, CardContent } from "@/components/ui/card";

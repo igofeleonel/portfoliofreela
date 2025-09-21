@@ -21,7 +21,7 @@ export const FAQ_DATA = [
     id: 4,
     title: "Você desenvolve projetos responsivos?",
     content:
-      "Sim, todos os meus projetos são desenvolvidos para funcionar perfeitamente em desktops, tablets e dispositivos móveis, garantido um experiência consistente para todos os usuários.",
+      "Sim, todos os meus projetos são desenvolvidos para funcionar perfeitamente em desktops, tablets e dispositivos móveis, garantindo uma experiência consistente para todos os usuários.",
   },
   {
     id: 5,
@@ -31,14 +31,14 @@ export const FAQ_DATA = [
   },
   {
     id: 6,
-    title: "Qual segurança eu tenho contratar vocês?",
+    title: "Como posso confiar no seu trabalho?",
     content:
-      "Trabalho com contartos claros e bem definidos. Além disso, utilizo boas práticas de desenvolvimento e tecnologias seguras para proteger os dados e garantir a qualidade do projeto.",
+      "Como trabalho de forma autônoma, garanto contratos claros e bem definidos, além de seguir boas práticas de desenvolvimento e utilizar tecnologias seguras para proteger seus dados e entregar um projeto de qualidade.",
   },
   {
     id: 7,
     title: "Você pode ajudar a melhorar um sistema já existente?",
     content:
-      "Sim, posso ajudar a otimizar, corregir problemas ou implementar novas funcionalidades em sistema já existentes, seja no front-end ou backend",
+      "Sim, posso ajudar a otimizar, corrigir problemas ou implementar novas funcionalidades em sistemas já existentes, seja no front-end ou back-end.",
   },
 ];

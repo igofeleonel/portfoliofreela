@@ -234,7 +234,7 @@ export default function ComoTrabalhamos() {
           <div className="inline-flex items-center gap-2 rounded-full border border-[#1377CD]/30 bg-white/10 px-4 py-2 backdrop-blur-sm sm:px-6 sm:py-3">
             <div className="h-2 w-2 animate-pulse rounded-full bg-[#1377CD]" />
             <span className="text-sm text-gray-300 sm:text-base">
-              Pronto para começar seu projeto?
+              Entre em contato comigo
             </span>
           </div>
         </div>

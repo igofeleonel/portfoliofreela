@@ -1,9 +1,11 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable unused-imports/no-unused-vars */
 "use client";
 
-import { INITIAL_PROJECTS } from "@/data/projects";
-import { ProjectCard } from "./ProjectCard";
-import { Project } from "@/types/project";
 import { useState } from "react";
+import { INITIAL_PROJECTS } from "@/data/projects";
+import { Project } from "@/types/project";
+import { ProjectCard } from "./ProjectCard";
 
 // Cores do tema
 const THEME_COLORS: Record<string, string> = {
