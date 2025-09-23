@@ -77,7 +77,9 @@ export default function AboutUs() {
                 width={1200}
                 height={800}
                 className="h-full w-full object-cover"
-                loading="lazy"
+                priority={true}
+                placeholder="blur" // Transição suave
+                blurDataURL="/professional-working-blur.svg" // versão tiny do SVG
               />
             </div>
           </div>
