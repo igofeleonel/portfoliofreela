@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "**", // permite imagens externas (ajuste para domínios específicos se quiser mais segurança)
+        hostname: "**", // permite imagens externas
       },
     ],
   },
@@ -21,13 +21,13 @@ const nextConfig: NextConfig = {
   compress: true, // ativa Brotli/Gzip em produção
   poweredByHeader: false, // remove o header X-Powered-By (segurança)
 
-  // Funcionalidades experimentais (já estáveis no Next 15, mas marcadas como experimental)
+  // Funcionalidades experimentais
   experimental: {
-    optimizeCss: true, // precisa do pacote "critters"
+    optimizeCss: false, // DESATIVADO para não depender do critters
     scrollRestoration: true, // restaura posição de scroll ao navegar
     serverActions: {
-      bodySizeLimit: "1mb", // limita requisições em Server Actions
-      allowedOrigins: ["https://techleoneltechnology.vercel.app"], // restringe ações do servidor
+      bodySizeLimit: "1mb",
+      allowedOrigins: ["https://techleoneltechnology.vercel.app"],
     },
   },
 

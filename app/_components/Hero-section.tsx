@@ -70,9 +70,7 @@ export default function HeroSection() {
                 negócio online.
               </h1>
 
-              {/* Typewriter com altura fixa para CLS */}
               <motion.p
-                style={{ minHeight: "2.5rem" }}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
@@ -142,8 +140,8 @@ export default function HeroSection() {
               </Button>
             </div>
 
-            {/* Badges com min-height */}
-            <div className="flex min-h-[3rem] flex-wrap justify-center gap-4 pt-4 lg:justify-start">
+            {/* Badges */}
+            <div className="flex flex-wrap justify-center gap-4 pt-4 lg:justify-start">
               <Badge
                 variant="outline"
                 className="border-gray-600 px-4 py-2 text-gray-300"
@@ -169,7 +167,7 @@ export default function HeroSection() {
 
           {/* Conteúdo Direito */}
           <div className="flex justify-center lg:justify-end">
-            <div className="relative aspect-[2/3] max-w-xs sm:max-w-sm md:max-w-md lg:max-w-full">
+            <div className="relative max-w-xs sm:max-w-sm md:max-w-md lg:max-w-full">
               <div className="absolute inset-0 scale-110 rounded-full bg-gradient-to-r from-emerald-500/20 to-blue-500/20 blur-3xl"></div>
               <motion.div
                 animate={{ y: [0, -10, 0] }}
@@ -182,8 +180,9 @@ export default function HeroSection() {
                 <Image
                   src="/phone_image.svg"
                   alt="Phone mockup"
-                  fill
-                  className="relative z-10 h-auto w-full object-contain"
+                  width={400}
+                  height={600}
+                  className="relative z-10 h-auto w-full max-w-full object-contain"
                   priority
                 />
               </motion.div>
