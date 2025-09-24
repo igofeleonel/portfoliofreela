@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
 
   // Funcionalidades experimentais (já estáveis no Next 15, mas marcadas como experimental)
   experimental: {
-    optimizeCss: true, // otimização do CSS (reduz CSS não utilizado)
+    optimizeCss: true, // precisa do pacote "critters"
     scrollRestoration: true, // restaura posição de scroll ao navegar
     serverActions: {
       bodySizeLimit: "1mb", // limita requisições em Server Actions
